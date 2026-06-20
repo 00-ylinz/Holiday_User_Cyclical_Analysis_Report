@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>OTA 酒店节假日用户周期性分析报告</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; line-height: 1.7; color: #2C2C2A; background: #fff; margin: 0; padding: 0; }
+  .wrap { max-width: 1400px; margin: 0 auto; padding: 32px 40px 80px; }
+  h1 { font-size: 26px; font-weight: 600; color: #1a1a1a; margin: 0 0 8px; border-bottom: 3px solid #534AB7; padding-bottom: 12px; }
+  .sub { color: #5F5E5A; font-size: 13px; margin: 0 0 32px; }
+  h2 { font-size: 20px; font-weight: 600; color: #26215C; margin: 48px 0 16px; padding-left: 12px; border-left: 4px solid #534AB7; }
+  h3 { font-size: 15px; font-weight: 600; color: #3C3489; margin: 28px 0 12px; }
+  h4 { font-size: 14px; font-weight: 500; color: #444; margin: 20px 0 10px; }
+  p { font-size: 13px; margin: 8px 0; }
+  .summary-box { background: #EEEDFE; border-radius: 8px; padding: 20px 24px; margin: 16px 0 24px; }
+  .summary-box h3 { margin-top: 0; }
+  .key-find { background: #FAEEDA; border-left: 3px solid #BA7517; padding: 12px 16px; margin: 12px 0; font-size: 13px; }
+  .conclusion { background: #E1F5EE; border-left: 3px solid #0F6E56; padding: 14px 18px; margin: 16px 0; font-size: 13px; }
+  .warn { background: #FAECE7; border-left: 3px solid #D85A30; padding: 10px 14px; margin: 10px 0; font-size: 12px; color: #4A1B0C; }
+  .diff-box { background: #FFF8E1; border-left: 3px solid #F5A623; padding: 10px 14px; margin: 10px 0; font-size: 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 11px; margin: 12px 0 20px; }
+  th, td { padding: 5px 6px; border: 1px solid #e8e8e8; text-align: center; }
+  th { background: #f5f5f7; font-weight: 600; color: #444; }
+  td.label { text-align: left; background: #fafafa; font-weight: 500; white-space: nowrap; position: sticky; left: 0; }
+  .scroll-table { overflow: auto; max-height: 620px; border: 1px solid #e0e0e0; }
+  .scroll-table table { min-width: 1800px; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; margin: 8px 0 16px; font-size: 11px; color: #5F5E5A; align-items: center; }
+  .legend span.swatch { display: inline-block; width: 28px; height: 12px; border: 1px solid rgba(0,0,0,.08); margin-right: 4px; vertical-align: middle; }
+  .hl-same { outline: 2px solid #D85A30; outline-offset: -2px; }
+  .tier-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0; }
+  .tier-card { border-radius: 8px; padding: 14px; border: 1px solid #e0e0e0; }
+  .tier-high { background: #FCEBEB; border-color: #E8857A; }
+  .tier-mid { background: #FAEEDA; border-color: #BA7517; }
+  .tier-low { background: #EAF3DE; border-color: #639922; }
+  .tier-card h4 { margin: 0 0 6px; font-size: 13px; }
+  .tier-card p { margin: 2px 0; font-size: 11px; color: #444; }
+  ul { font-size: 13px; padding-left: 20px; }
+  ul li { margin: 4px 0; }
+  .tag { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 10px; margin-right: 4px; }
+  .tag-r { background: #FCEBEB; color: #A32D2D; }
+  .tag-a { background: #FAEEDA; color: #854F0B; }
+  .tag-g { background: #EAF3DE; color: #3B6D11; }
+  .tag-b { background: #E6F1FB; color: #185FA5; }
+  .footer { margin-top: 60px; padding-top: 16px; border-top: 1px solid #eee; color: #888; font-size: 11px; }
+  /* Clear chart styles */
+  canvas { max-width: 100%; }
+  /* Dimension buttons */
+  .dim-btn { padding: 5px 12px; border: 1px solid #ddd; background: #fff; border-radius: 4px; cursor: pointer; font-size: 12px; transition: all .2s; color: #555; }
+  .dim-btn.active { background: #A8D5BA; color: #fff; border-color: #7BAE9E; }
+  .dim-btn:hover { background: #D4E8DC; }
+  .dim-btn.active:hover { background: #8DC4A3; }
+  #dimTable th, #dimTable td { padding: 4px 5px; font-size: 10px; }
+  #dimTable th { background: #F0E6D3; color: #5C4A3A; }
+  #dimTable td.label { text-align: left; background: #F7F1E4; font-weight: 500; position: sticky; left: 0; }
+  .diff-pos { color: #E8857A; font-weight: 600; }
+  .diff-neg { color: #7BAE9E; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>OTA 酒店节假日用户周期性分析报告</h1>
+<p class="sub">时间区间：2023-12-30 至 2026-06-15 ｜ 分析对象：各节假日住宿用户 ｜ 触达手段：红包 + 权益云组合</p>
+
+<!-- ============ PART 1 ============ -->
+<h2>Part 1 · 节假日用户周期性复购情况</h2>
+<p>说明：以下两个矩阵完整保留所有数据。左侧为"来源节假日"（用户首次消费的节假日），顶部为"目标节假日"（后续再次消费的节假日）。<b>橙色边框单元格 = 同名节假日跨年对比</b>（如 24 春节→25 春节），是重点关注的对象。</p>
+
+<div class="warn">
+  <b>节假日口径说明（影响复购率可比性的特殊情况）：</b>
+  <ul style="margin:6px 0;">
+    <li><b>2025 中秋国庆重叠</b>：25 年中秋并入国庆（国庆 8 天含中秋，中秋仅 1 天作为国庆子集），所以 24 中秋→25 国庆、24 国庆→25 国庆的复购率会被合并口径放大，不能直接与 24→25 其他节假日对比。</li>
+    <li><b>2024 元旦 3 天 vs 2025 元旦 1 天</b>：25 年元旦仅 1 天假期，用户基数（81.7 万）和复购率（→25 寒假 31%）受天数缩短影响偏高。</li>
+    <li><b>2026 春节 9 天（含除夕） vs 2024/2025 春节 8 天</b>：26 年春节延长至 9 天，复购率会系统性偏高。</li>
+    <li><b>情人节 ⊂ 春节 ∩ 寒假</b>：情人节是春节和寒假的子集，复购率天然受包含关系影响，需结合包含关系解读。</li>
+    <li><b>春节 ⊂ 寒假</b>：春节始终包含于寒假日期范围内，寒假→春节复购本质上是同期内的子集流动，不可等同于独立节假日间的跨期复购。</li>
+  </ul>
+</div>
+
+<h3>1.1 节假日用户复购迁移矩阵</h3>
+<h4>矩阵 1：复购用户绝对数值（单位：人）</h4>
+<div class="legend">
+  <span><span class="swatch" style="background:#FCEBEB"></span>&lt;10万</span>
+  <span><span class="swatch" style="background:#F7C1C1"></span>10-30万</span>
+  <span><span class="swatch" style="background:#F09995"></span>30-60万</span>
+  <span><span class="swatch" style="background:#E8857A"></span>60-150万</span>
+  <span><span class="swatch" style="background:#C5756A"></span>150万+</span>
+  <span style="margin-left:24px;padding:2px 8px;background:#FAECE7;border-radius:4px;">橙色边框 = 同名节假日跨年对比</span>
+</div>
+<div class="scroll-table" id="absMatrix">
+  <table><thead id="absHead"></thead><tbody id="absBody"></tbody></table>
+</div>
+
+<h4>矩阵 2：复购率（%）</h4>
+<div class="legend">
+  <span><span class="swatch" style="background:#EEEDFE"></span>&lt;5%</span>
+  <span><span class="swatch" style="background:#CECBF6"></span>5-15%</span>
+  <span><span class="swatch" style="background:#AFA9EC"></span>15-28%</span>
+  <span><span class="swatch" style="background:#7F77DD"></span>28-41%</span>
+  <span><span class="swatch" style="background:#534AB7"></span>41%+</span>
+  <span style="margin-left:24px;padding:2px 8px;background:#FAECE7;border-radius:4px;">橙色边框 = 同名节假日跨年对比</span>
+</div>
+<div class="scroll-table" id="rateMatrix">
+  <table><thead id="rateHead"></thead><tbody id="rateBody"></tbody></table>
+</div>
+
+<h3>1.2 跨年同节假日复购率对比</h3>
+<p style="font-size:12px;color:#5F5E5A;">以下数据<b>直接从矩阵 2（复购率%）中提取</b>，即来源节假日用户在后续年份同名节假日再次消费的比例。未到来的节假日无数据（不显示）。</p>
+<div style="position:relative;width:100%;height:420px;margin:16px 0;">
+  <canvas id="crossYearChart" role="img" aria-label="跨年同节假日复购率对比"></canvas>
+</div>
+<p style="font-size:11px;color:#5F5E5A;">注：2026 年端午/暑假/七夕/中秋/国庆尚未到来，24→26 和 25→26 这些节假日无数据。中秋 24→25 为 2%（25 年中秋仅 1 天且包含在国庆中，同名复购率天然偏低）；若看 24 中秋→25 国庆则为 9%（合并口径），此处以同名节假日口径为准。</p>
+<p><b>解读</b>：暑假跨年复购率最高（24→25 22%），寒假次之（24→25 19%、24→26 15%、25→26 19%），两者基数大、回流绝对值高。春节跨年（10%/8%/11%）和劳动节跨年（7%/5%/7%）位列中游。端午 24→25 为 6%，在短假（<5天）中表现最好。元旦跨年 4%/4%/7% 较稳定。中秋 24→25 为 2%（受 25 年仅 1 天且并入国庆影响）。520/七夕/情人节跨年复购最弱（2%~3%），用户黏性低，但情人节用户更倾向后续长假复购（25→26 寒假 19%、春节 11%）。需注意，26 年尚未到来的节假日（端午/暑假/七夕/中秋/国庆）数据缺失，当前结论以已有数据为准。</p>
+
+<h3>1.3 分层复购规律</h3>
+<h4>（A）长期寒暑假（寒假、暑假）</h4>
+<ul>
+  <li>基数最大：24 寒假 754 万、24 暑假 1413 万、25 暑假 1571 万、26 寒假 888 万。</li>
+  <li>跨年同名复购率高且稳定：寒假 24→25→26 维持 19%/15%，暑假 24→25 高达 22%（暑假年度出行需求强，回流率高）。</li>
+  <li>暑假→次年寒假 12%~15%，寒假→次年暑假跨季节回流也存在（24 寒假→25 暑假 24%），说明寒暑假用户有稳定的跨季节出行习惯。</li>
+  <li><b>运营价值</b>：高基数 + 稳定回流，适合做"长期人群包"+ 跨季节定向触达。但由于行为特征接近大盘（低 ADR、低异地/长途偏好），补贴 ROI 可能不如春节/国庆。</li>
+</ul>
+<h4>（B）5+ 中长假（春节 8-9 天、国庆 8 天、劳动节 5 天）</h4>
+<ul>
+  <li>春节跨年复购 10%~11%，国庆跨年复购 9%（25 年含中秋合并口径），劳动节跨年 7%。</li>
+  <li>春节→暑假复购率均高（21%~22%），且春节用户高星偏好强、ADR 高、异地/长途占比高，说明春节用户是高质量出行人群，长期出行习惯强。</li>
+  <li><b>运营价值</b>：单价高、提前订长、跨年复购稳定、对红包敏感，是<b>重点运营对象</b>。</li>
+</ul>
+<h4>（C）短假</h4>
+<h5>（C₁）元旦 / 清明 / 端午 / 中秋（≤3 天短假）</h5>
+<ul>
+  <li>跨年同名复购：元旦 4%~7%、清明 5%、端午 6%，在短假中表现相对较好；中秋仅 2%（25 年仅 1 天且并入国庆，同名复购率天然偏低）。</li>
+  <li>清明/端午→当年暑假复购率较高（清明→暑假 17%、端午→暑假 20%），元旦→寒假复购率也高（24 元旦→25 寒假 31%），中秋→国庆复购（24 中秋→25 国庆 9%，合并口径），说明短假用户有较强长假转化潜力。</li>
+  <li><b>运营价值</b>：中等，适合做长假预热触达。清明/端午用户可作为暑假人群包的种子用户，元旦用户可作为寒假预热人群，中秋用户可复用国庆策略。</li>
+</ul>
+<h5>（C₂）情人节 / 520 / 七夕（单日浪漫型节日）</h5>
+<ul>
+  <li>跨年同名复购极低（2%~3%），用户黏性最弱，几乎无跨年召回价值。</li>
+  <li>情人节与春节/寒假日期相近（多在 2 月 14 日附近），部分年份可能落在春节前后，数据受包含关系影响而不稳定。情人节用户→后续寒假复购率较高（25 情人节→26 寒假 19%），但更多是寒假/春节期间的"场景触发"而非独立出行动机。</li>
+  <li><b>运营价值</b>：低，不适合做跨年复购召回。适合做当年应景红包触达（情人节 ADR 偏高 +39 元，有消费升级意愿）。520/七夕与大盘几乎无差异，默认策略即可。</li>
+</ul>
+
+<div class="conclusion">
+  <b>Part 1 结论：</b>用户节假日出行整体呈"长假主导、短假预热"格局。<br><br>
+  <b>同名复购率排名（已有数据）：</b>暑假 22% &gt; 寒假 19% &gt; 春节 10-11% &gt; 国庆 9%（25 年含中秋合并口径）&gt; 劳动节 7% &gt; 端午 6% &gt; 元旦/清明 4-5% &gt; 中秋 2%（25 年仅 1 天）&gt; 520/七夕/情人节 2-3%。<br><br>
+  <b>运营价值排序：春节 ≈ 国庆 ≈ 劳动节 &gt; 暑假 ≈ 寒假 &gt; 清明 ≈ 端午 ≈ 元旦 &gt; 520 ≈ 七夕 ≈ 中秋 ≈ 情人节。</b>注意：暑假/寒假复购率虽最高、基数最大，但用户行为特征接近大盘（Part 2 结论），差异化弱，补贴 ROI 可能不及春节/国庆/劳动节。春节/国庆用户因高 ADR、高异地/长途偏好、对红包敏感，单用户补贴回报更高。<br><br>
+  <b>复购交叉规律：</b>寒暑假互为最大跨季节回流（寒假→暑假 24%、暑假→寒假 12-15%）。春节→暑假复购 21-22%，是"冬天→夏天"最强链路。短假（元旦/清明/端午/520/七夕）→当年暑假/寒假复购显著高于同名跨年，说明短假用户本质是"长假潜在用户"——短假更应作为长假触达的预热窗口而非独立召回节点。情人节用户几乎不跨年复购但会流向后续寒假/春节（25 情人节→26 寒假 19%），应景红包触达优于跨年召回。<br><br>
+  <b>跨年召回建议：</b>春节/劳动节/国庆（同名复购高 + 用户质量高）→ 上年同期用户定向红包召回；暑假/寒假（基数大、复购高、但接近大盘）→ 常规人群包运营，无需高成本补贴；短假（同名复购低）→ 不做跨年召回，做当年长假预热触达。
+</div>
+
+<!-- ============ PART 2 ============ -->
+<h2>Part 2 · 各节假日消费特征 vs 大盘对比</h2>
+<p>判断逻辑：若某节假日与大盘无明显差异，则该人群无差异性需求，默认策略即可；若差异显著，则有针对性运营价值。差异是否可被补贴撬动，需结合红包/里程使用情况推测（最终以 AB 实验为准）。</p>
+
+<h3>2.1 消费特征对比（可切换维度）</h3>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;" id="dimButtons">
+  <button class="dim-btn active" data-dim="star">酒店星级</button>
+  <button class="dim-btn" data-dim="city">城市线级</button>
+  <button class="dim-btn" data-dim="remote">本异地</button>
+  <button class="dim-btn" data-dim="distance">长短途</button>
+  <button class="dim-btn" data-dim="advance">提前订天数</button>
+  <button class="dim-btn" data-dim="stay">连住天数</button>
+  <button class="dim-btn" data-dim="adr">ADR区间</button>
+  <button class="dim-btn" data-dim="bonus">红包里程</button>
+  <button class="dim-btn" data-dim="benefit">权益使用</button>
+</div>
+<div style="display:flex;gap:16px;flex-wrap:wrap;margin:8px 0;">
+  <div id="dimChartWrap" style="flex:1;min-width:560px;">
+    <div id="nonBonusWrap">
+      <div style="position:relative;width:100%;height:420px;">
+        <canvas id="dimChart" role="img" aria-label="消费特征对比堆叠柱状图"></canvas>
+      </div>
+    </div>
+    <div id="bonusWrap" style="display:none;">
+      <div style="position:relative;width:100%;height:200px;">
+        <canvas id="bonus1Chart" role="img" aria-label="红包里程间夜占比"></canvas>
+      </div>
+      <div style="position:relative;width:100%;height:240px;margin-top:8px;">
+        <canvas id="bonus2Chart" role="img" aria-label="单间夜红包里程与ADR组合"></canvas>
+      </div>
+    </div>
+  </div>
+  <div id="dimTableWrap" style="flex:0 0 420px;max-width:420px;overflow:auto;max-height:440px;">
+    <table id="dimTable" style="font-size:10px;"></table>
+  </div>
+</div>
+
+<div id="dimConclusion" class="diff-box" style="margin-top:12px;"></div>
+
+<h3>2.2 各节假日差异化总结</h3>
+<p style="font-size:12px;color:#5F5E5A;">基于 2.1 九个维度数据，汇总每个节假日相对大盘的差异化特征及强度（综合考量偏离维度数量和偏离幅度）。</p>
+
+<div class="tier-grid" style="grid-template-columns: repeat(3, 1fr);">
+  <div class="tier-card tier-high">
+    <h4>春节 <span class="tag tag-r">强差异</span></h4>
+    <p style="font-size:11px;">异地 +11pp | ADR 250+ +17pp | 三线以下 +15pp | 红包间夜 +12pp | 长途 +6pp | 无权益 +6pp | 高星 +3pp</p>
+    <p style="font-size:10px;color:#888;">接近大盘：连住天数 | *红包高可能与平台投放有关</p>
+  </div>
+  <div class="tier-card tier-high">
+    <h4>劳动节 <span class="tag tag-r">强差异</span></h4>
+    <p style="font-size:11px;">ADR 250+ +23pp（最强）| 红包间夜 +11pp | 异地 +8pp | 无权益 +8pp | 连住 +5pp</p>
+    <p style="font-size:10px;color:#888;">接近大盘：城市线级、提前订、权益使用</p>
+  </div>
+  <div class="tier-card tier-high">
+    <h4>国庆节 <span class="tag tag-r">强差异</span></h4>
+    <p style="font-size:11px;">ADR 250+ +18pp | 里程间夜 +5pp（最高）| 异地 +5pp | 无权益 +6pp | 低星 +3pp</p>
+    <p style="font-size:10px;color:#888;">接近大盘：连住天数、提前订、城市线级</p>
+  </div>
+</div>
+
+<div class="tier-grid" style="grid-template-columns: repeat(3, 1fr);">
+  <div class="tier-card tier-mid">
+    <h4>元旦 <span class="tag tag-a">中差异</span></h4>
+    <p style="font-size:11px;">当天订 -17pp（提前最长）| 红包间夜 +13pp | 短途 +8pp | 本地 +5pp | ADR 250+ +6pp</p>
+    <p style="font-size:10px;color:#888;">接近大盘：星级、连住、权益 | 受天数变化影响大</p>
+  </div>
+  <div class="tier-card tier-mid">
+    <h4>清明 <span class="tag tag-a">中差异</span></h4>
+    <p style="font-size:11px;">当天订 -12pp | 红包间夜 +9pp | 连住 +5pp | ADR 250+ +8pp</p>
+    <p style="font-size:10px;color:#888;">接近大盘：星级、城市线级、本异地、长短途</p>
+  </div>
+  <div class="tier-card tier-mid">
+    <h4>端午 <span class="tag tag-a">中差异</span></h4>
+    <p style="font-size:11px;">连住 +7pp（最强）| 当天订 -10pp | 红包间夜 +3pp</p>
+    <p style="font-size:10px;color:#888;">接近大盘：星级、ADR、本异地、长短途、权益</p>
+  </div>
+</div>
+
+<div class="tier-grid" style="grid-template-columns: repeat(3, 1fr);">
+  <div class="tier-card tier-low">
+    <h4>寒假 <span class="tag tag-g">弱差异</span></h4>
+    <p style="font-size:11px;">三线以下 +9pp | 其余 8 个维度均接近大盘（±3pp 内）</p>
+    <p style="font-size:10px;color:#888;">基数最大但行为特征接近大盘，差异化弱</p>
+  </div>
+  <div class="tier-card tier-low">
+    <h4>情人节 <span class="tag tag-g">弱差异*</span></h4>
+    <p style="font-size:11px;">ADR 250+ +6pp | 异地 +5pp | 高星 +1pp</p>
+    <p style="font-size:10px;color:#888;">*受春节位置影响数据不稳定，不作为稳定差异对待</p>
+  </div>
+  <div class="tier-card tier-low">
+    <h4>520 <span class="tag tag-g">弱差异</span></h4>
+    <p style="font-size:11px;">当天订 +4pp（临时决策）| 低 ADR +4pp | 红包间夜 -3pp</p>
+    <p style="font-size:10px;color:#888;">多数维度与大盘一致，差异化极弱</p>
+  </div>
+  <div class="tier-card tier-low">
+    <h4>暑假 <span class="tag tag-g">弱差异</span></h4>
+    <p style="font-size:11px;">红包间夜 -3pp | 免费取消 +1pp（唯一有差异的权益）</p>
+    <p style="font-size:10px;color:#888;">基数最大但行为接近大盘，仅权益使用略有差异</p>
+  </div>
+  <div class="tier-card tier-low">
+    <h4>七夕 <span class="tag tag-g">弱差异</span></h4>
+    <p style="font-size:11px;">红包间夜 -4pp | 其余维度 ±2pp 内</p>
+    <p style="font-size:10px;color:#888;">与大盘几乎一致，无差异化运营空间</p>
+  </div>
+  <div class="tier-card tier-low">
+    <h4>中秋 <span class="tag tag-g">弱差异</span></h4>
+    <p style="font-size:11px;">低星 +3pp | 其余维度与大盘接近</p>
+    <p style="font-size:10px;color:#888;">仅 1-3 天，与国庆合并时口径变化大</p>
+  </div>
+</div>
+
+<div class="conclusion">
+  <b>Part 2 结论：</b>
+  <ul style="margin:6px 0;">
+    <li><b>强差异化节假日（春节、劳动节、国庆节）</b>：异地出行突出（+5~11pp）、ADR 高端消费显著（250+占比+17~23pp）、提前订长（当天订占比低 4~14pp）、连住需求偏高。注意：红包使用率高（红包间夜占比+3~12pp）可能与平台在这些节假日集中投放策略有关，不完全代表用户自发偏好。<b>建议红包直补为主、权益云为辅</b>，触达窗口节前 14 天起。</li>
+    <li><b>中差异化节假日（元旦、清明、端午）</b>：提前订显著长于大盘（当天订占比低 10~17pp）、ADR 中高端偏高（250+占比+5~6pp）、连住需求突出（清明/端午 2 天+占比 +5~6pp）。元旦短途为主（+8pp），清明/端午长短途接近大盘。<b>建议节前 7-14 天红包触达</b>，权益云可作补充。</li>
+    <li><b>情人节</b>：高星偏好（+3pp）、ADR 偏高（250+占比 +6pp、均价 +39 元）、异地/长途也有偏移，但因与春节/寒假日期相近，数据受包含关系影响而不稳定。跨年复购极弱，<b>适合当年应景红包触达</b>。</li>
+    <li><b>弱差异化节假日（寒假、520、暑假、七夕、中秋）</b>：多数维度与大盘差异在 ±3pp 内。寒假三线以下 +9pp（唯一下沉显著），其余维度接近大盘。中秋/国庆低星偏高（+3pp），520 低 ADR、当天订占比高（临时决策）。<b>默认策略即可</b>，无需专门运营；暑假可借"免费取消"权益做差异化。</li>
+  </ul>
+</div>
+
+<!-- ============ PART 3 ============ -->
+<h2>Part 3 · 同节假日不同年份行为一致性</h2>
+<p>对比同一节假日 2024/2025/2026 三年在各特征维度上的分布差异，判断节假日用户行为是否稳定可预测。<b>差异可能来自节假日包含关系或天数不同</b>，需结合说明。</p>
+
+<div class="warn">
+  <b>口径差异说明：</b>
+  <ul style="margin:6px 0;">
+    <li><b>寒假</b>：24 年含春节 8 天，25 年含春节 8 天，26 年含春节 9 天（含除夕）。26 年寒假天数延长导致春节占比上升。</li>
+    <li><b>春节</b>：24/25 年 8 天，26 年 9 天（含除夕）。</li>
+    <li><b>元旦</b>：24 年 3 天，25 年 1 天（仅元旦当天），26 年 3 天。25 年元旦天数骤减导致本地占比和当天订占比上升。</li>
+    <li><b>中秋/国庆</b>：24 年中秋 3 天独立，国庆 7 天独立；25 年中秋并入国庆（国庆 8 天含中秋，中秋 1 天作为子集）。</li>
+  </ul>
+</div>
+
+<h3>3.1 一致性维度选择器</h3>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;" id="consistButtons">
+  <button class="dim-btn active" data-cdim="star">酒店星级</button>
+  <button class="dim-btn" data-cdim="city">城市线级</button>
+  <button class="dim-btn" data-cdim="remote">本异地</button>
+  <button class="dim-btn" data-cdim="distance">长短途</button>
+  <button class="dim-btn" data-cdim="advance">提前订</button>
+</div>
+<div style="display:flex;gap:16px;flex-wrap:wrap;margin:8px 0;">
+  <div style="flex:1;min-width:560px;">
+    <div style="position:relative;width:100%;height:420px;">
+      <canvas id="consistChart" role="img" aria-label="同节假日不同年份特征一致性对比"></canvas>
+    </div>
+  </div>
+  <div style="flex:0 0 420px;max-width:420px;overflow:auto;max-height:440px;">
+    <table id="consistTable" style="font-size:10px;"></table>
+  </div>
+</div>
+<h3>3.2 行为一致性总评</h3>
+<div class="diff-box" style="margin:12px 0;">
+<b>计算方法：</b>对每个节假日和每个特征维度，计算 2024/2025/2026 三年间该指标的最大值减去最小值，即<b>年度波动幅度（单位：pp）</b>。<br/>
+<b>评级标准：</b>波动 ≤2pp = <span style="color:#4DAF7C;font-weight:600;">高一致性</span>（绿色）｜ 2-5pp = <span style="color:#5890C8;font-weight:600;">中高一致性</span>（蓝色）｜ 5-10pp = <span style="color:#F0985C;font-weight:600;">中一致性</span>（橙色）｜ &gt;10pp = <span style="color:#E06848;font-weight:600;">低一致性</span>（红色）<br/>
+<b>综合评分 = 五个维度得分的平均值</b>（1=高, 2=中高, 3=中, 4=低）。综合评分越低表示该节假日行为越稳定可预测。<br/>
+<b>各维度含义：</b>星级 = 酒店星级分布年度波动｜ 城市线级 = 城市等级分布年度波动｜ 本异地 = 本地/异地占比年度波动｜ 长短途 = 出行距离分布年度波动｜ 提前订 = 提前预订天数分布年度波动
+</div>
+<div style="position:relative;width:100%;height:400px;margin:16px 0;">
+  <canvas id="consistOverallChart" role="img" aria-label="各节假日行为一致性总评"></canvas>
+</div>
+<div style="overflow:auto;">
+<table id="consistOverallTable">
+<tr><th>节假日</th><th>星级一致性<br><span style="font-weight:400;font-size:10px;">(波动 pp)</span></th><th>城市线级一致性<br><span style="font-weight:400;font-size:10px;">(波动 pp)</span></th><th>本异地一致性<br><span style="font-weight:400;font-size:10px;">(波动 pp)</span></th><th>长短途一致性<br><span style="font-weight:400;font-size:10px;">(波动 pp)</span></th><th>提前订一致性<br><span style="font-weight:400;font-size:10px;">(波动 pp)</span></th><th>综合一致性<br><span style="font-weight:400;font-size:10px;">(均分)</span></th></tr>
+<tr><td class="label">春节</td><td><span style="color:#F0985C;">中(7)</span></td><td><span style="color:#4DAF7C;">高(1)</span></td><td><span style="color:#5890C8;">中高(3)</span></td><td><span style="color:#F0985C;">中(7)</span></td><td><span style="color:#F0985C;">中(7)</span></td><td><span class="tag tag-a">中高(2.4)</span></td></tr>
+<tr><td class="label">劳动节</td><td><span style="color:#E06848;">低(11)</span></td><td><span style="color:#4DAF7C;">高(1)</span></td><td><span style="color:#5890C8;">中高(4)</span></td><td><span style="color:#F0985C;">中(7)</span></td><td><span style="color:#5890C8;">中高(5)</span></td><td><span class="tag tag-a">中高(2.4)</span></td></tr>
+<tr><td class="label">国庆节</td><td><span style="color:#5890C8;">中高(4)</span></td><td><span style="color:#4DAF7C;">高(1)</span></td><td><span style="color:#F0985C;">中(7)</span></td><td><span style="color:#5890C8;">中高(4)</span></td><td><span style="color:#5890C8;">中高(3)</span></td><td><span class="tag tag-a">中高(2.0)</span></td></tr>
+<tr><td class="label">寒假</td><td><span style="color:#F0985C;">中(8)</span></td><td><span style="color:#4DAF7C;">高(1)</span></td><td><span style="color:#5890C8;">中高(5)</span></td><td><span style="color:#5890C8;">中高(5)</span></td><td><span style="color:#5890C8;">中高(5)</span></td><td><span class="tag tag-a">中高(2.0)</span></td></tr>
+<tr><td class="label">暑假</td><td><span style="color:#5890C8;">中高(5)</span></td><td><span style="color:#5890C8;">中高(3)</span></td><td><span style="color:#F0985C;">中(10)</span></td><td><span style="color:#F0985C;">中(6)</span></td><td><span style="color:#4DAF7C;">高(1)</span></td><td><span class="tag tag-a">中高(2.2)</span></td></tr>
+<tr><td class="label">元旦</td><td><span style="color:#F0985C;">中(6)</span></td><td><span style="color:#4DAF7C;">高(1)</span></td><td><span style="color:#E06848;">低(12)</span></td><td><span style="color:#E06848;">低(12)</span></td><td><span style="color:#5890C8;">中高(4)</span></td><td><span class="tag tag-a">中(2.8)</span></td></tr>
+<tr><td class="label">清明节</td><td><span style="color:#E06848;">低(11)</span></td><td><span style="color:#4DAF7C;">高(1)</span></td><td><span style="color:#F0985C;">中(6)</span></td><td><span style="color:#F0985C;">中(8)</span></td><td><span style="color:#5890C8;">中高(5)</span></td><td><span class="tag tag-a">中(2.6)</span></td></tr>
+<tr><td class="label">520</td><td><span style="color:#E06848;">低(12)</span></td><td><span style="color:#4DAF7C;">高(2)</span></td><td><span style="color:#F0985C;">中(9)</span></td><td><span style="color:#F0985C;">中(8)</span></td><td><span style="color:#4DAF7C;">高(2)</span></td><td><span class="tag tag-a">中高(2.4)</span></td></tr>
+<tr><td class="label">端午节</td><td><span style="color:#F0985C;">中(8)</span></td><td><span style="color:#4DAF7C;">高(2)</span></td><td><span style="color:#F0985C;">中(7)</span></td><td><span style="color:#F0985C;">中(6)</span></td><td><span style="color:#5890C8;">中高(5)</span></td><td><span class="tag tag-a">中高(2.4)</span></td></tr>
+<tr><td class="label">情人节</td><td><span style="color:#E06848;">低(11)</span></td><td><span style="color:#999;">-</span></td><td><span style="color:#E06848;">低(18)</span></td><td><span style="color:#E06848;">低(17)</span></td><td><span style="color:#E06848;">低(12)</span></td><td><span class="tag tag-r">低(4.0)</span></td></tr>
+<tr><td class="label">中秋节</td><td><span style="color:#5890C8;">中高(5)</span></td><td><span style="color:#5890C8;">中高(2)</span></td><td><span style="color:#5890C8;">中高(4)</span></td><td><span style="color:#F0985C;">中(7)</span></td><td><span style="color:#5890C8;">中高(4)</span></td><td><span class="tag tag-a">中高(2.0)</span></td></tr>
+</table>
+</div>
+
+<div class="conclusion">
+  <b>Part 3 结论：</b>多数节假日行为一致性在<b>中高</b>水平（综合均分 2.0-2.4），运营策略基本可以跨年复用。一致性最好的三个节假日：<b>国庆节、寒假、中秋节</b>（均分 2.0）。两类例外需重点关注：<b>情人节</b>（均分 4.0，各维度波动均极大，因每年情人节与春节/寒假相对位置不同导致行为剧烈变化，且城市线级无年度数据）和<b>清明节、元旦</b>（均分 2.6/2.8，本异地、长短途波动大，受假期天数变化影响显著），需每年根据实际情况调整策略。
+</div>
+
+<!-- ============ PART 4 ============ -->
+<h2>Part 4 · 节假日用户行为特征</h2>
+<p>数据口径：仅考虑订单创建当天及前 14 天的浏览行为。分析用户被触达的条件——什么时候开始浏览、浏览多少天、浏览哪些页面。</p>
+<p style="font-size:11px;color:#5F5E5A;margin:4px 0;"><b>页面触达率计算说明：</b>触达率 = 在节日期间下单的用户中，创建订单前 14 天内至少访问过一次该页面的用户数 / 该节日总下单用户数。一个用户可能访问多个页面（各页面触达率独立计算，不互斥），因此各页面触达率之和不等于 100%。「主流程」= 首页→列表页→详情页→填写页→完成页的完整路径触达率。</p>
+
+<h3>4.1 消费前14天访问行为</h3>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;" id="browseButtons">
+  <button class="dim-btn active" data-bdim="create">距创建天数</button>
+  <button class="dim-btn" data-bdim="checkin">距入住天数</button>
+  <button class="dim-btn" data-bdim="days">浏览天数分布</button>
+  <button class="dim-btn" data-bdim="pages">各页面触达率</button>
+</div>
+<div style="display:flex;gap:16px;flex-wrap:wrap;margin:8px 0;">
+  <div style="flex:1;min-width:560px;">
+    <div style="position:relative;width:100%;height:420px;">
+      <canvas id="browseDimChart" role="img" aria-label="浏览行为维度对比"></canvas>
+    </div>
+  </div>
+  <div style="flex:0 0 420px;max-width:420px;overflow:auto;max-height:440px;">
+    <table id="browseTable" style="font-size:10px;"></table>
+  </div>
+</div>
+<div id="browseDimConclusion" class="diff-box" style="margin-top:12px;"></div>
+
+<div class="conclusion">
+  <b>Part 4 结论：</b>节假日用户浏览启动早（距创建 8+ 天占 42%-54%、距入住 8+ 天占 48%-58%），首页和详情页是主触达战场（触达率 88%-95%），520/端午/清明用户决策周期最长（浏览 8+ 天占比 24%-27%）。结合提前订数据，<b>红包+权益云触达建议分两波</b>：节前 14 天做"蓄水触达"（首页/详情页曝光+权益预热），节前 3-7 天做"转化触达"（红包直补+填写页 push）。
+</div>
+
+<!-- ============ 综合结论 ============ -->
+<h2>综合结论 · 节假日运营价值分级</h2>
+<p>综合 Part1 复购规律、Part2 大盘差异（含权益使用）、Part3 年度一致性、Part4 浏览行为四个板块，得出各节假日运营价值分级及核心发现。</p>
+
+<h3>运营价值分级</h3>
+<div class="tier-grid">
+  <div class="tier-card tier-high">
+    <h4>S 级 · 春节</h4>
+    <p><b>用户特征</b>：ADR +93 元（+44%）、高星偏好（+3pp）、异地长途突出（异地 +11pp、长途 +6pp）</p>
+    <p><b>复购</b>：跨年同名 10-11%，→暑假 21%，长期出行习惯强</p>
+    <p><b>一致性</b>：中高（均分 2.4）</p>
+    <p><b>权益</b>：无权益占比 76%（+6pp），供给紧张期用户优先保房间</p>
+  </div>
+  <div class="tier-card tier-high">
+    <h4>S 级 · 劳动节</h4>
+    <p><b>用户特征</b>：ADR +92 元（+44%）、异地 +8pp、连住需求强（2 天+ +5pp）</p>
+    <p><b>复购</b>：跨年同名 7%，→暑假 32%，短假→长假最强转化链路</p>
+    <p><b>一致性</b>：中高（均分 2.4），星级波动较大（低星 66%→55%）</p>
+    <p><b>权益</b>：无权益占比 78%（+8pp），节假日中权益使用最低</p>
+  </div>
+  <div class="tier-card tier-high">
+    <h4>A 级 · 国庆节</h4>
+    <p><b>用户特征</b>：ADR +71 元（+33%）、异地 +5pp、里程使用率最高（+5pp）</p>
+    <p><b>复购</b>：跨年同名 9%（25 年含中秋合并口径），26 年数据待观察</p>
+    <p><b>一致性</b>：中高（均分 2.0），一致性最好之一，但 25 年中秋合并需关注</p>
+    <p><b>权益</b>：无权益占比 76%（+6pp），免费取消几乎为零</p>
+  </div>
+  <div class="tier-card tier-mid">
+    <h4>A 级 · 暑假 / 寒假</h4>
+    <p><b>用户特征</b>：基数最大（暑假 1413-1571 万、寒假 754-888 万），行为接近大盘</p>
+    <p><b>复购</b>：同名复购最高（暑假 22%、寒假 15-19%），互为最大跨季节回流</p>
+    <p><b>一致性</b>：中高（暑假 2.2、寒假 2.0），城市下沉趋势稳定（寒假三线以下 +9pp）</p>
+    <p><b>权益</b>：暑假无权益 69%（略低于大盘），免费取消使用率最高（+1pp）</p>
+  </div>
+  <div class="tier-card tier-mid">
+    <h4>B 级 · 元旦 / 清明 / 端午</h4>
+    <p><b>用户特征</b>：提前订显著长于大盘（当天订低 10-17pp）、连住需求强（清明/端午 +5-6pp）</p>
+    <p><b>复购</b>：跨年同名 4-7%，短假→当年暑假/寒假复购率高</p>
+    <p><b>一致性</b>：中-中高（元旦 2.8 受天数变化影响最大，清明 2.6，端午 2.4）</p>
+    <p><b>权益</b>：无权益占比偏高（+5-7pp），免费取消几乎为零</p>
+  </div>
+  <div class="tier-card tier-low">
+    <h4>C 级 · 情人节 / 520 / 七夕 / 中秋</h4>
+    <p><b>用户特征</b>：多数维度与大盘差异在 ±3pp 内，差异化弱</p>
+    <p><b>复购</b>：跨年同名 2-3% 极低，情人节→寒假复购较高（19%）但属场景触发</p>
+    <p><b>一致性</b>：情人节极低（4.0，受春节位置影响剧烈），中秋中高（2.0），520/七夕无 26 年数据</p>
+    <p><b>权益</b>：七夕/520 免费取消使用率略高（+1pp），其余与大盘持平</p>
+  </div>
+</div>
+
+<h3>核心发现</h3>
+<div class="key-find">
+  <b>发现 1 · 长假用户"高质量、低权益"矛盾。</b>春节/劳动节/国庆用户 ADR 高、高星偏好强、异地长途突出，但同时无权益订单占比最高（+6-8pp vs 大盘 70%）。说明在供给紧张的长假期间，用户优先"能订到房"而非增值权益，或其权益需求被供给端限制。这意味着长假运营应聚焦价格/库存保障，权益差异化空间有限。
+</div>
+<div class="key-find">
+  <b>发现 2 · 寒假/暑假"大基数、弱差异"特征。</b>寒暑假用户规模最大（合计超 2000 万），同名复购率最高（19-22%），互为跨季节回流池。但用户行为与大盘高度接近，专门补贴 ROI 可能低于春节/劳动节。暑假免费取消使用率最高（5% vs 大盘 3%），是少数有差异化空间的权益。
+</div>
+<div class="key-find">
+  <b>发现 3 · 年度行为一致性高，策略可跨年复用。</b>绝大多数节假日综合一致性在中高以上（均分 2.0-2.4），城市线级维度几乎每年不变（波动 ≤3pp）。例外：情人节（均分 4.0，受与春节相对位置影响剧烈）、元旦（均分 2.8，受天数变化影响）。星级维度年度间有一定波动（2024→2026 各节假日低星占比下降 5-12pp），需每年校准基准线。
+</div>
+<div class="key-find">
+  <b>发现 4 · 短假→长假复购链路清晰。</b>元旦→寒假 31%、清明→暑假 17%、端午→暑假 20%、劳动→暑假 32%，短假用户本质是"长假潜在用户"。短假运营价值不在于自身复购（跨年同名仅 2-7%），而在于作为长假触达的预热窗口。
+</div>
+
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+// ==================== Part 1: Matrix Data (global scope) ====================
+var matrixCols = [
+    ['2024','元旦(3天)'],['2024','寒假'],['2024','春节(8天)'],['2024','情人节'],['2024','清明节'],['2024','劳动节'],['2024','520'],['2024','端午节'],['2024','暑假'],['2024','七夕'],['2024','中秋节(3天)'],['2024','国庆节'],
+    ['2025','元旦(1天)'],['2025','寒假'],['2025','春节(8天)'],['2025','情人节'],['2025','清明节'],['2025','劳动节'],['2025','520'],['2025','端午节'],['2025','暑假'],['2025','七夕'],['2025','国庆(含中秋)'],['2025','中秋(⊂国庆)'],
+    ['2026','元旦(3天)'],['2026','寒假'],['2026','情人节'],['2026','春节(9天)'],['2026','清明节'],['2026','劳动节'],['2026','520']
+  ];
+  var matrixRows = [
+    ['2024','元旦(3天)',863499],['2024','寒假',7547674],['2024','春节(8天)',2384923],['2024','情人节',444068],['2024','清明节',1400507],['2024','劳动节',2541157],['2024','520',401954],
+    ['2024','端午节',582325],['2024','暑假',14136289],['2024','七夕',476379],['2024','中秋节(3天)',1254884],['2024','国庆节',3043321],
+    ['2025','元旦(1天)',816797],['2025','寒假',8198956],['2025','春节(8天)',2336574],['2025','情人节',494088],['2025','清明节',1431530],['2025','劳动节',2730177],['2025','520',378786],
+    ['2025','端午节',1385819],['2025','暑假',15715372],['2025','七夕',455807],['2025','国庆(含中秋)',3439882],['2025','中秋(⊂国庆)',524528],
+    ['2026','元旦(3天)',1751708],['2026','寒假',8885529],['2026','情人节',380365],['2026','春节(9天)',2931565],['2026','清明节',1500942],['2026','劳动节',2488519],['2026','520',348676]
+  ];
+
+  var absData = [
+    [0,234388,77935,15550,73069,95683,15748,34015,248175,13436,47156,80349,32322,146812,45239,12127,35878,53647,8423,34520,182865,8820,56171,10192,34680,118138,7369,41073,23831,35168,6137],
+    [0,0,2384923,444068,347792,526770,110420,133742,2065259,108278,252465,535854,136645,1438638,475688,107765,221862,370721,74476,209022,1618490,74222,436949,77686,200223,1137868,70020,419567,173746,269925,56835],
+    [0,0,0,444068,123242,190558,35497,47430,656871,37296,85975,197910,44687,511119,230484,34415,78810,134676,22918,71927,521827,24010,161814,30622,68566,400945,26574,189868,61867,96787,17502],
+    [0,0,0,0,25654,39763,7325,9906,129101,8077,17388,41920,8673,103120,51947,7080,16106,28499,4652,14483,103803,4992,34200,7014,13696,81790,5750,42503,12858,20168,3518],
+    [0,0,0,0,0,200718,37197,62661,464218,28667,85115,148725,41917,267175,85344,23783,75560,96317,17537,60557,331636,16993,102513,18978,51743,210028,13557,75735,49417,63744,12537],
+    [0,0,0,0,0,0,63779,93317,804465,47086,127685,270696,65132,453898,148109,37156,104400,186206,27013,94854,577601,27152,184611,34514,85441,358318,21863,131691,71990,119417,19888],
+    [0,0,0,0,0,0,0,23222,182120,14930,29000,47081,14138,99293,28972,11401,20734,30030,10181,19696,121935,8268,32724,6198,16545,74429,5042,24389,14584,20828,6811],
+    [0,0,0,0,0,0,0,0,240095,16238,50986,78627,23789,126159,40272,11591,35007,48553,8345,34228,151017,8174,49621,9706,25900,96087,6305,34797,21240,30057,5908],
+    [0,0,0,0,0,0,0,0,0,476379,513167,1008244,253264,2179586,622473,170439,389994,653632,128889,364810,3049753,129094,716457,123863,339389,1699419,93815,561143,289922,455894,94921],
+    [0,0,0,0,0,0,0,0,0,0,38457,64303,16099,119354,36936,12882,24568,38194,10071,22534,152763,9330,40816,7887,19520,89062,5947,30780,17501,26043,7009],
+    [0,0,0,0,0,0,0,0,0,0,0,225110,57438,305314,94105,28540,79021,109040,20834,74576,359631,19910,113125,21196,58336,220584,14754,76676,47386,67660,14092],
+    [0,0,0,0,0,0,0,0,0,0,0,0,104843,673626,223582,55459,156781,266539,37645,140549,800189,38956,281888,52265,121017,493444,30579,184071,100904,163014,26211],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,257210,74592,25771,61207,81699,14950,56516,245648,14071,75433,13179,53356,147177,9395,48655,31656,44077,8955],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,2336574,251157,357926,563135,111285,320681,2245001,104901,609432,108599,281264,1526468,94656,560147,232017,355944,73557],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,64140,120634,191042,32073,103875,654444,30960,212612,41251,88450,504961,35650,256315,77109,118786,21072],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,37371,49731,15484,31644,181214,13029,49934,9694,25124,118907,8593,38865,20554,29210,8694],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,201730,32368,130424,482861,27053,162849,30773,84619,281442,18755,102025,78354,93706,16788],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,55799,204566,863994,42716,303479,56883,136447,489432,30696,182990,108464,183397,25924],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,45613,179244,14923,44943,8838,21965,95975,7130,30450,18735,26170,10377],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,548413,31059,178847,33735,95790,294217,20034,103711,72414,98200,17694],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,455807,1129205,193149,519979,2319275,126895,753286,411562,632601,124451],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,70337,14406,31123,117953,8585,38024,24009,33778,10576],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,524528,232433,752958,49643,286816,169413,267124,37425],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,41716,135126,10391,56855,32012,50608,7392],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,480166,33254,162982,127896,163894,23800],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,380365,2931565,399078,564814,108908],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,113460,28548,37610,8550],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,149349,215434,35393],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,191369,29541],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,48894],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+  ];
+
+  var rateData = [
+    [0,27,9,2,8,11,2,4,29,2,5,9,4,17,5,1,4,6,1,4,21,1,7,1,4,14,1,5,3,4,1],
+    [0,0,32,6,5,7,1,2,27,1,3,7,2,19,6,1,3,5,1,3,21,1,6,1,3,15,1,6,2,4,1],
+    [0,0,0,19,5,8,1,2,28,2,4,8,2,21,10,1,3,6,1,3,22,1,7,1,3,17,1,8,3,4,1],
+    [0,0,0,0,6,9,2,2,29,2,4,9,2,23,12,2,4,6,1,3,23,1,8,2,3,18,1,10,3,5,1],
+    [0,0,0,0,0,14,3,4,33,2,6,11,3,19,6,2,5,7,1,4,24,1,7,1,4,15,1,5,4,5,1],
+    [0,0,0,0,0,0,3,4,32,2,5,11,3,18,6,1,4,7,1,4,23,1,7,1,3,14,1,5,3,5,1],
+    [0,0,0,0,0,0,0,6,45,4,7,12,4,25,7,3,5,7,3,5,30,2,8,2,4,19,1,6,4,5,2],
+    [0,0,0,0,0,0,0,0,41,3,9,14,4,22,7,2,6,8,1,6,26,1,9,2,4,17,1,6,4,5,1],
+    [0,0,0,0,0,0,0,0,0,3,4,7,2,15,4,1,3,5,1,3,22,1,5,1,2,12,1,4,2,3,1],
+    [0,0,0,0,0,0,0,0,0,0,8,13,3,25,8,3,5,8,2,5,32,2,9,2,4,19,1,6,4,5,1],
+    [0,0,0,0,0,0,0,0,0,0,0,18,5,24,7,2,6,9,2,6,29,2,9,2,5,18,1,6,4,5,1],
+    [0,0,0,0,0,0,0,0,0,0,0,0,3,22,7,2,5,9,1,5,26,1,9,2,4,16,1,6,3,5,1],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,31,9,3,7,10,2,7,30,2,9,2,7,18,1,6,4,5,1],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,28,3,4,7,1,4,27,1,7,1,3,19,1,7,3,4,1],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,5,8,1,4,28,1,9,2,4,22,2,11,3,5,1],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,10,3,6,37,3,10,2,5,24,2,9,4,6,2],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,2,9,34,2,11,2,6,20,1,7,5,7,1],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,7,32,2,11,2,5,18,1,7,4,7,1],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12,47,4,12,2,6,25,2,8,5,7,3],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,40,2,13,2,7,21,1,7,5,7,1],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,7,1,3,15,1,5,3,4,1],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,15,3,7,26,2,8,5,7,2],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,15,7,22,1,8,5,8,1],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,26,2,11,6,10,1],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,27,2,9,7,9,1],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,33,4,6,1],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,30,8,10,2],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,7,1],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,13,2],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+  ];
+
+  // Same holiday matching
+  function norm(name) { return name.replace(/\(.*?\)/g,'').replace(/[⊂∩]/g,'').trim(); }
+  var sameMap = {};
+  matrixRows.forEach(function(r, ri){
+    var rName = norm(r[1]);
+    sameMap[ri] = [];
+    matrixCols.forEach(function(c, ci){
+      if (ci > 0 && ri < matrixRows.length - 1) {
+        var cYear = parseInt(c[0]), rYear = parseInt(r[0]), cName = norm(c[1]);
+        if (cName === rName && (cYear > rYear || (cYear === rYear && ci > ri))) { sameMap[ri].push(ci); }
+      }
+    });
+  });
+
+  // Color functions - solid, no transparency
+  function absColor(v) {
+    if (v === 0) return '#f5f5f5';
+    if (v < 100000) return '#FCEBEB';
+    if (v < 300000) return '#F7C1C1';
+    if (v < 600000) return '#F09995';
+    if (v < 1500000) return '#E8857A';
+    return '#C5756A';
+  }
+  function absTextColor(v) {
+    if (v > 600000) return '#fff';
+    if (v > 100000) return '#501313';
+    return '#2C2C2A';
+  }
+  function rateColor(v) {
+    if (v === 0) return '#f5f5f5';
+    if (v < 5) return '#EEEDFE';
+    if (v < 15) return '#CECBF6';
+    if (v < 28) return '#AFA9EC';
+    if (v < 41) return '#7F77DD';
+    return '#534AB7';
+  }
+  function rateTextColor(v) { return v > 28 ? '#fff' : '#2C2C2A'; }
+  function fmtNum(n) { return n === 0 ? '-' : n.toLocaleString(); }
+
+  function buildHead(headId) {
+    var thead = document.getElementById(headId);
+    var html = '<tr><th rowspan="2" style="position:sticky;left:0;z-index:5;background:#fff;min-width:130px;">来源节假日 \\ 目标节假日</th>';
+    html += '<th colspan="12" style="background:#E6F1FB;">2024</th><th colspan="12" style="background:#EAF3DE;">2025</th><th colspan="7" style="background:#FAEEDA;">2026</th></tr><tr>';
+    matrixCols.forEach(function(c){
+      var bg = c[0]==='2024' ? '#E6F1FB' : c[0]==='2025' ? '#EAF3DE' : '#FAEEDA';
+      html += '<th style="background:'+bg+';font-size:9px;min-width:44px;">'+c[0].slice(2)+'<br/>'+c[1]+'</th>';
+    });
+    html += '</tr>';
+    thead.innerHTML = html;
+  }
+
+  function buildBody(bodyId, data, isRate) {
+    var tbody = document.getElementById(bodyId);
+    var html = '';
+    data.forEach(function(rowData, ri){
+      var r = matrixRows[ri];
+      html += '<tr>';
+      html += '<td class="label" style="min-width:130px;"><div style="font-weight:500;">'+r[0]+' '+r[1]+'</div><div style="color:#5F5E5A;font-size:10px;">'+r[2].toLocaleString()+'人</div></td>';
+      rowData.forEach(function(v, ci){
+        var same = sameMap[ri] && sameMap[ri].indexOf(ci) >= 0;
+        var bg = isRate ? rateColor(v) : absColor(v);
+        var color = isRate ? rateTextColor(v) : absTextColor(v);
+        var weight = v > (isRate ? 15 : 200000) ? '600' : '400';
+        var border = same ? 'outline:2.5px solid #D85A30;outline-offset:-2px;' : '';
+        var display = isRate ? (v + '%') : fmtNum(v);
+        html += '<td style="background:'+bg+';color:'+color+';font-weight:'+weight+';font-size:10px;'+border+'">'+display+'</td>';
+      });
+      html += '</tr>';
+    });
+    tbody.innerHTML = html;
+  }
+
+  buildHead('absHead');
+  buildBody('absBody', absData, false);
+  buildHead('rateHead');
+  buildBody('rateBody', rateData, true);
+
+</script>
+
+<script>
+// ==================== Part 1.2: Cross-year same-holiday repurchase rate ====================
+// Data DIRECTLY extracted from rateData matrix
+(function(){
+  // Mapping: row index in matrixRows array → holiday name (normalized)
+  function norm(name) { return name.replace(/\(.*?\)/g,'').replace(/[⊂∩]/g,'').trim(); }
+  var rowNames = matrixRows.map(function(r){ return norm(r[1]); });
+  // For each source row, find the column index for same holiday in a later year
+  // Data extracted from rateData matrix:
+  // Format: [24→25, 24→26, 25→26]
+  // Data CORRECTLY extracted from rateData matrix (verified 2026-06-20)
+  var crossData = {
+    '元旦': [4, 4, 7],
+    '寒假': [19, 15, 19],
+    '春节': [10, 8, 11],
+    '情人节': [2, 1, 2],
+    '清明': [5, 4, 5],
+    '劳动': [7, 5, 7],
+    '520': [3, 2, 3],
+    '端午': [6, null, null],
+    '暑假': [22, null, null],
+    '七夕': [2, null, null],
+    '国庆': [9, null, null],
+    '中秋': [2, null, null]
+  };
+  var crossHolidays = ['元旦','寒假','春节','情人节','清明','劳动','520','端午','暑假','七夕','国庆','中秋'];
+
+  new Chart(document.getElementById('crossYearChart'), {
+    type: 'bar',
+    data: {
+      labels: crossHolidays,
+      datasets: [
+        { label: '24→25', data: crossHolidays.map(function(h){return crossData[h][0];}), backgroundColor: '#E06848', borderRadius: 3, borderWidth: 0 },
+        { label: '24→26', data: crossHolidays.map(function(h){return crossData[h][1];}), backgroundColor: '#5890C8', borderRadius: 3, borderWidth: 0 },
+        { label: '25→26', data: crossHolidays.map(function(h){return crossData[h][2];}), backgroundColor: '#4DAF7C', borderRadius: 3, borderWidth: 0 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { size: 11 }, boxWidth: 14, padding: 16 } },
+        title: { display: true, text: '跨年同节假日复购率对比（%）—— 数据来源：矩阵2复购率', font: { size: 13 } },
+        tooltip: { callbacks: { label: function(ctx){ return ctx.dataset.label + ': ' + (ctx.raw === null ? '未到来' : ctx.raw + '%'); } } }
+      },
+      scales: {
+        y: { beginAtZero: true, max: 40, title: { display: true, text: '复购率 %' }, ticks: { callback: function(v){return v+'%';} } },
+        x: { ticks: { font: { size: 10 } } }
+      }
+    }
+  });
+})();
+</script>
+
+<script>
+// ==================== Part 2: Feature Comparison ====================
+(function(){
+  var holidays = ['大盘','元旦','寒假','春节','情人节','清明','劳动','520','端午','暑假','七夕','中秋','国庆'];
+
+  // Vibrant color palette — saturated for direct visibility without hover
+  var macaronPalette = {
+    // star: 4 cats
+    star: ['#E06848','#F0985C','#FF8C94','#4DAF7C'],
+    // city: 7 cats
+    city: ['#E06848','#F0985C','#FF8C94','#4DAF7C','#5890C8','#8870C0','#69C7C0'],
+    // remote: 2 cats
+    remote: ['#E06848','#F0985C'],
+    // distance: 4 cats
+    distance: ['#E06848','#F0985C','#FF8C94','#4DAF7C'],
+    // advance: 5 cats
+    advance: ['#E06848','#F0985C','#FF8C94','#4DAF7C','#5890C8'],
+    // stay: 4 cats
+    stay: ['#E06848','#F0985C','#FF8C94','#4DAF7C'],
+    // adr: 5 cats
+    adr: ['#E06848','#F0985C','#FF8C94','#4DAF7C','#5890C8'],
+    // bonus: 5 cats
+    bonus: ['#E06848','#F0985C','#FF8C94','#4DAF7C','#5890C8'],
+    // benefit: 9 cats
+    benefit: ['#E06848','#F0985C','#FF8C94','#4DAF7C','#5890C8','#8870C0','#69C7C0','#B088D0','#A0C890']
+  };
+
+  var feature_data = {
+    star: {
+      title: '酒店星级分布（%）',
+      cats: ['低星','中星','高星','集团'],
+      colors: macaronPalette.star,
+      rows: [
+        [58,15,11,15],[59,15,12,14],[57,16,12,15],[57,15,14,14],[58,15,12,14],
+        [58,15,12,14],[60,14,12,14],[58,16,10,16],[59,16,10,16],[60,15,10,15],
+        [59,15,11,16],[61,15,10,15],[61,14,11,14]
+      ]
+    },
+    city: {
+      title: '城市线级分布（%）',
+      cats: ['一线','新一线','二线','三线','四线','五线','六线'],
+      colors: macaronPalette.city,
+      rows: [
+        [12,24,19,19,14,11,1],[11,25,20,19,14,10,1],[9,21,16,21,18,14,1],[7,19,15,23,20,16,1],
+        [8,21,15,22,18,15,1],[10,25,19,19,15,10,1],[10,23,19,19,15,12,1],[13,24,19,19,13,11,1],
+        [12,24,21,19,14,10,1],[12,24,19,18,15,12,1],[12,23,19,19,15,12,1],[11,23,19,19,15,12,1],
+        [10,23,18,19,16,13,1]
+      ]
+    },
+    remote: {
+      title: '本异地分布（%）',
+      cats: ['本地','异地'],
+      colors: macaronPalette.remote,
+      rows: [
+        [34,50],[39,48],[31,55],[24,61],[29,55],[30,54],[25,58],[35,49],[33,51],[32,52],[33,51],[32,53],[28,55]
+      ]
+    },
+    distance: {
+      title: '长短途分布（%）',
+      cats: ['短途(0-200km)','中途(200-600km)','长途(600-1700km)','超远途(1700km+)'],
+      colors: macaronPalette.distance,
+      rows: [
+        [47,16,17,19],[55,16,13,16],[43,17,21,19],[36,21,23,20],[40,18,21,21],
+        [46,20,15,19],[41,22,17,20],[47,15,18,21],[49,17,14,19],[45,17,18,19],
+        [45,17,18,20],[47,18,16,19],[43,20,17,20]
+      ]
+    },
+    advance: {
+      title: '提前订天数分布（%）',
+      cats: ['当天(0)','1-3天','4-7天','8-14天','15天+'],
+      colors: macaronPalette.advance,
+      rows: [
+        [83,11,3,2,1],[66,15,6,7,6],[83,11,3,2,1],[77,13,4,3,3],[82,11,3,3,2],
+        [71,15,6,6,3],[69,14,5,7,5],[87,9,2,1,0],[73,13,6,5,3],[83,12,3,2,1],
+        [82,12,3,3,2],[76,13,6,4,2],[73,14,5,6,3]
+      ]
+    },
+    stay: {
+      title: '连住天数分布（%）',
+      cats: ['1天','2天','3天','4天+'],
+      colors: macaronPalette.stay,
+      rows: [
+        [91,6,2,1],[88,8,3,1],[92,5,2,1],[90,6,2,1],[92,5,2,1],[86,10,3,1],
+        [86,9,3,2],[93,5,2,1],[85,11,4,1],[91,6,2,1],[92,5,2,1],[89,8,2,1],[88,8,3,2]
+      ]
+    },
+    adr: {
+      title: '订单 ADR 区间分布（%）',
+      cats: ['0-150','150-250','250-450','450-650','650+'],
+      colors: macaronPalette.adr,
+      rows: [
+        [44,34,18,3,2],[35,36,23,4,2],[41,34,19,4,3],[29,31,27,7,6],[38,33,20,5,4],
+        [35,35,23,5,3],[25,29,30,10,6],[48,33,15,2,1],[38,37,20,3,2],[40,33,21,4,2],
+        [38,34,21,4,2],[38,35,20,4,2],[28,31,28,8,5]
+      ]
+    },
+    bonus: {
+      title: '红包/里程使用',
+      cats: ['红包间夜占比','里程间夜占比','单间夜红包','单间夜里程','平均ADR'],
+      rows: [
+        [20,20,12,9,213],[33,22,13,8,230],[25,18,14,9,233],[32,18,18,9,306],[24,16,16,8,252],
+        [29,22,13,9,239],[31,19,18,9,305],[17,18,10,8,194],[23,20,14,8,220],[17,18,15,9,230],
+        [16,18,15,9,233],[21,23,14,8,234],[23,25,18,9,284]
+      ]
+    },
+    benefit: {
+      title: '权益使用分布（%）',
+      cats: ['无权益','延迟退房','提前入住','房型升级','免费取消','免费早餐','免费水果','积分抵扣','免费房'],
+      colors: macaronPalette.benefit,
+      rows: [
+        [70,12,6,4,3,2,1,1,0],[77,10,7,3,1,1,1,1,0],[70,14,6,4,3,2,1,1,0],
+        [76,12,5,3,0,2,2,1,0],[71,13,5,4,2,2,1,1,0],[75,11,6,3,0,2,1,1,0],
+        [78,9,6,3,0,1,1,1,0],[70,12,6,4,4,2,1,1,0],[75,11,7,3,0,2,1,1,0],
+        [69,13,6,4,5,2,1,1,0],[70,12,6,4,4,2,1,1,0],[73,12,6,4,0,2,1,2,0],
+        [76,11,6,3,0,2,1,1,0]
+      ]
+    }
+  };
+
+  // Per-dimension conclusions about which holidays differ from baseline
+  var dimConclusions = {
+    star: '<b>酒店星级 · 差异分析：</b>春节高星占比 14%（+3pp vs 大盘11%），有明显高星偏好。情人节高星 12%（+1pp），略高于大盘。中秋/国庆低星占比 61%（+3pp vs 大盘58%），低星偏高。劳动节/暑假低星占比 60%（+2pp）。520/端午/七夕高星偏低 10%（-1pp）。整体星级差异较小（±3pp 以内）。',
+    city: '<b>城市线级 · 差异分析：</b>春节三线以下城市占比 60%（+15pp vs 大盘45%），下沉最显著。寒假三线以下 54%（+9pp），情人节三线以下 56%（+11pp）。元旦/清明/520/端午与大盘接近（三线以下 ±2pp 内）。一线/新一线占比春节下降最明显（合计 -10pp）。',
+    remote: '<b>本异地 · 差异分析：</b>春节异地占比 61%（+11pp vs 大盘50%），劳动节异地 58%（+8pp），异地出行特征最突出。国庆/寒假/情人节异地 55%（+5pp）。元旦本地占比 39%（+5pp），本地特征最明显。520/七夕与大盘基本一致。',
+    distance: '<b>长短途 · 差异分析：</b>春节短途仅 36%（-11pp vs 大盘47%），长途 23%（+6pp），远途特征最突出。情人节短途 40%（-7pp）。劳动节短途 41%（-6pp），中途 22%（+6pp）。元旦短途 55%（+8pp），明显短途为主。清明/端午/中秋/暑假接近大盘。',
+    advance: '<b>提前订 · 差异分析：</b>元旦当天订仅 66%（-17pp vs 大盘83%），提前订最长（8-14天 +5pp，15天+ +5pp），与元旦天数少、出行确定性高有关。劳动节当天订 69%（-14pp）、清明 71%（-12pp），提前订显著长于大盘。520 当天订 87%（+4pp），多为临时决策。寒假/暑假与大盘最为接近。',
+    stay: '<b>连住天数 · 差异分析：</b>端午连住 2 天+占比合计 15%（+6pp vs 大盘9%），清明合计 14%（+5pp），劳动节 14%（+5pp），连住需求最突出。春节/国庆 1 天占比下降 3pp（88%-90%），连住略高于大盘。520/七夕/寒假/暑假与大盘几乎一致。',
+    adr: '<b>ADR区间 · 差异分析：</b>劳动节 250+占比 46%（+23pp vs 大盘23%），高端消费最强。国庆 250+占比 41%（+18pp），春节 250+占比 40%（+17pp）。520 低 ADR 占比 48%（0-150区间 +4pp），消费偏低。元旦/清明 250+占比 28%-29%（+5-6pp），中高端偏高。暑假/七夕 250+占比 25%（+2pp），略高于大盘。',
+    bonus: '<b>红包/里程 · 差异分析：</b>元旦红包间夜占比 33%（+13pp vs 大盘20%），春节 32%（+12pp），劳动节 31%（+11pp），红包使用率最高。注意：部分节假日红包使用率高可能与平台集中投放策略有关，不完全代表用户自发偏好。暑假/520/七夕红包间夜占比 16%-17%（-3~4pp），低于大盘。里程使用国庆 25%（+5pp）最高。春节/劳动/国庆单间夜红包 18 元（+6元 vs 大盘12元），补贴空间大。520 各项指标均最低。',
+    benefit: '<b>权益使用 · 差异分析：</b>节假日用户整体权益使用率偏低（无权益占比 69%-78% vs 大盘 70%）。劳动节/元旦/春节/国庆无权益占比最高（+6~8pp），说明在供给紧张的长假期间，用户更关注"能订到房"而非附加权益，或平台限制了权益发放。暑假/七夕/520 无权益占比与大盘持平或略低。免费取消在暑假/七夕/520 使用率略高（+1pp），但在春节/清明/劳动/端午/中秋/国庆几乎为零（0% vs 大盘 3%），因旺季酒店不支持免费取消。整体来看，权益差异化空间有限，长假以保供给为核心，暑假可推免费取消作为差异化权益。'
+  };
+
+  var dimChart=null, bonus1Chart=null, bonus2Chart=null;
+  function diffClass(v){ return v>0?'diff-pos':(v<0?'diff-neg':''); }
+  function fmtDiff(v){ return (v>0?'+':'')+v+'%'; }
+
+  function renderTable(dim){
+    var d = feature_data[dim];
+    var baseline = d.rows[0];
+    var html = '<thead><tr><th>节假日</th>';
+    d.cats.forEach(function(c){ html += '<th>'+c+'</th>'; });
+    html += '</tr></thead><tbody>';
+    holidays.forEach(function(h, i){
+      var row = d.rows[i];
+      html += '<tr><td class="label">'+h+'</td>';
+      row.forEach(function(v, j){
+        var diff = i===0 ? null : (v - baseline[j]);
+        var diffStr = (dim==='bonus' && j>=2) ? '' : (diff===null ? '' : ' <span class="'+diffClass(diff)+'">'+fmtDiff(diff)+'</span>');
+        html += '<td>'+v+(dim==='bonus'&&j<2?'%':'')+(dim==='bonus'&&j>=2?'元':'')+diffStr+'</td>';
+      });
+      html += '</tr>';
+    });
+    html += '</tbody>';
+    document.getElementById('dimTable').innerHTML = html;
+    // Update dimension conclusion
+    document.getElementById('dimConclusion').innerHTML = dimConclusions[dim] || '';
+  }
+
+  function renderChart(dim){
+    var d = feature_data[dim];
+    if(dim === 'bonus'){
+      document.getElementById('nonBonusWrap').style.display = 'none';
+      document.getElementById('bonusWrap').style.display = 'block';
+      if(dimChart){ dimChart.destroy(); dimChart=null; }
+      if(bonus1Chart) bonus1Chart.destroy();
+      if(bonus2Chart) bonus2Chart.destroy();
+      var rp = d.rows.map(function(r){return r[0];});
+      var mp = d.rows.map(function(r){return r[1];});
+      bonus1Chart = new Chart(document.getElementById('bonus1Chart'), {
+        type:'bar',
+        data:{ labels:holidays, datasets:[
+          {label:'红包间夜占比 %', data:rp, backgroundColor:'#E06848', borderRadius:3, borderWidth:0},
+          {label:'里程间夜占比 %', data:mp, backgroundColor:'#4DAF7C', borderRadius:3, borderWidth:0}
+        ]},
+        options:{ responsive:true, maintainAspectRatio:false,
+          plugins:{ legend:{position:'bottom',labels:{font:{size:10},boxWidth:12}}, title:{display:true,text:'红包/里程间夜占比（%）',font:{size:12}} },
+          scales:{ y:{beginAtZero:true,title:{display:true,text:'%'}}, x:{ticks:{font:{size:9}}} } }
+      });
+      var rAmt = d.rows.map(function(r){return r[2];});
+      var mAmt = d.rows.map(function(r){return r[3];});
+      var adr = d.rows.map(function(r){return r[4];});
+      bonus2Chart = new Chart(document.getElementById('bonus2Chart'), {
+        data:{ labels:holidays, datasets:[
+          {type:'bar',label:'单间夜红包(元)',data:rAmt,backgroundColor:'#F0985C',borderRadius:3,borderWidth:0,yAxisID:'y'},
+          {type:'bar',label:'单间夜里程(元)',data:mAmt,backgroundColor:'#8870C0',borderRadius:3,borderWidth:0,yAxisID:'y'},
+          {type:'line',label:'平均ADR(元)',data:adr,borderColor:'#E8857A',backgroundColor:'transparent',tension:0.3,yAxisID:'y1',borderWidth:2.5,pointRadius:4,pointBackgroundColor:'#E8857A'}
+        ]},
+        options:{ responsive:true, maintainAspectRatio:false,
+          plugins:{ legend:{position:'bottom',labels:{font:{size:10},boxWidth:12}}, title:{display:true,text:'单间夜红包/里程 + 平均ADR（双Y轴）',font:{size:12}} },
+          scales:{ y:{beginAtZero:true,position:'left',title:{display:true,text:'单间夜金额(元)'},grid:{color:'#e8e8e8'}},
+                   y1:{beginAtZero:true,position:'right',grid:{drawOnChartArea:false},title:{display:true,text:'ADR(元)'}},
+                   x:{ticks:{font:{size:9}}} } }
+      });
+    } else {
+      document.getElementById('nonBonusWrap').style.display = 'block';
+      document.getElementById('bonusWrap').style.display = 'none';
+      if(bonus1Chart){ bonus1Chart.destroy(); bonus1Chart=null; }
+      if(bonus2Chart){ bonus2Chart.destroy(); bonus2Chart=null; }
+      var datasets = d.cats.map(function(c, j){
+        return { label:c, data:d.rows.map(function(r){return r[j];}), backgroundColor:d.colors[j], borderRadius:0, borderWidth:0 };
+      });
+      if(dimChart) dimChart.destroy();
+      dimChart = new Chart(document.getElementById('dimChart'), {
+        type:'bar',
+        data:{ labels:holidays, datasets:datasets },
+        options:{ responsive:true, maintainAspectRatio:false,
+          plugins:{ legend:{position:'bottom',labels:{font:{size:10},boxWidth:12,padding:12}}, title:{display:true,text:d.title,font:{size:13}} },
+          scales:{ x:{stacked:true,ticks:{font:{size:9}}}, y:{stacked:true,beginAtZero:true,max:100,title:{display:true,text:'占比 %'},ticks:{callback:function(v){return v+'%';}}} } }
+      });
+    }
+  }
+
+  function selectDim(dim){
+    document.querySelectorAll('#dimButtons .dim-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.dim === dim); });
+    renderChart(dim);
+    renderTable(dim);
+  }
+
+  document.querySelectorAll('#dimButtons .dim-btn').forEach(function(b){
+    b.addEventListener('click', function(){ selectDim(b.dataset.dim); });
+  });
+  selectDim('star');
+})();
+</script>
+
+<script>
+// ==================== Part 3: Year-over-year Consistency (Stacked Bars) ====================
+(function(){
+  var holidays = ['元旦','寒假','春节','情人节','清明','劳动','520','端午','暑假','七夕','中秋','国庆'];
+  var years = ['2024','2025','2026'];
+
+  // Data from 汇总 sheet "分年份各节假日特征分布" (verified 2026-06-20)
+  var consist_stacked = {
+    star: {
+      title: '酒店星级年度对比 (%)',
+      colors: ["#E06848","#F0985C","#FF8C94","#4DAF7C"],
+      cats: ["低星","中星","高星","集团"],
+      data: {
+        '元旦':{'2024':[62,14,11,13],'2025':[58,15,11,16],'2026':[56,16,13,15]},
+        '寒假':{'2024':[62,14,10,14],'2025':[58,15,11,16],'2026':[54,17,14,15]},
+        '春节':{'2024':[60,14,12,14],'2025':[57,15,13,15],'2026':[53,16,16,15]},
+        '情人节':{'2024':[62,13,12,13],'2025':[60,15,10,15],'2026':[51,18,15,16]},
+        '清明':{'2024':[64,13,9,14],'2025':[58,15,12,15],'2026':[53,17,16,14]},
+        '劳动':{'2024':[66,12,9,13],'2025':[59,14,12,15],'2026':[55,16,15,14]},
+        '520':{'2024':[65,13,7,15],'2025':[55,17,11,17],'2026':[53,18,13,16]},
+        '端午':{'2024':[65,13,8,14],'2025':[57,16,11,16],'2026':null},
+        '暑假':{'2024':[63,13,9,15],'2025':[58,16,11,15],'2026':null},
+        '七夕':{'2024':[62,13,10,15],'2025':[57,16,11,16],'2026':null},
+        '中秋':{'2024':[62,14,9,15],'2025':[57,14,13,16],'2026':null},
+        '国庆':{'2024':[63,13,11,13],'2025':[59,14,12,15],'2026':null}
+      }
+    },
+    city: {
+      title: '城市线级年度对比 (%)',
+      colors: ["#E06848","#F0985C","#FF8C94","#4DAF7C","#5890C8","#8870C0","#69C7C0"],
+      cats: ["一线","新一线","二线","三线","四线","五线","六线"],
+      data: {
+        '元旦':{'2024':[11,25,20,19,14,10,1],'2025':[11,24,21,19,14,10,1],'2026':[11,24,20,19,14,11,1]},
+        '寒假':{'2024':[9,22,16,21,18,13,1],'2025':[9,21,16,21,18,14,1],'2026':[9,21,16,21,18,14,1]},
+        '春节':{'2024':[7,20,15,22,20,15,1],'2025':[7,19,15,22,20,16,1],'2026':[7,19,15,22,20,16,1]},
+        '情人节':{'2024':null,'2025':null,'2026':null},
+        '清明':{'2024':[11,24,19,20,15,10,1],'2025':[11,24,19,20,15,10,1],'2026':[10,25,18,19,16,11,1]},
+        '劳动':{'2024':[10,24,20,19,15,11,1],'2025':[10,23,20,19,15,12,1],'2026':[10,23,19,19,16,12,1]},
+        '520':{'2024':[13,24,20,19,13,10,1],'2025':[14,24,19,19,13,10,1],'2026':[13,23,19,18,14,12,1]},
+        '端午':{'2024':[11,25,20,19,14,10,1],'2025':[12,23,21,18,14,11,1],'2026':null},
+        '暑假':{'2024':[12,25,19,18,14,11,1],'2025':[12,22,19,18,15,13,1],'2026':null},
+        '七夕':{'2024':[12,23,18,19,15,12,1],'2025':[12,22,19,19,15,12,1],'2026':null},
+        '中秋':{'2024':[12,23,19,19,15,11,1],'2025':[10,23,18,19,16,13,1],'2026':null},
+        '国庆':{'2024':[10,22,19,19,16,13,1],'2025':[10,23,18,19,16,13,1],'2026':null}
+      }
+    },
+    remote: {
+      title: '本异地年度对比 (%)',
+      colors: ["#E06848","#F0985C"],
+      cats: ["本地","异地"],
+      data: {
+        '元旦':{'2024':[37,63],'2025':[49,51],'2026':[49,51]},
+        '寒假':{'2024':[34,66],'2025':[36,64],'2026':[39,61]},
+        '春节':{'2024':[26,74],'2025':[28,72],'2026':[29,71]},
+        '情人节':{'2024':[23,77],'2025':[40,60],'2026':[41,59]},
+        '清明':{'2024':[32,68],'2025':[36,64],'2026':[38,62]},
+        '劳动':{'2024':[28,72],'2025':[30,70],'2026':[32,68]},
+        '520':{'2024':[37,63],'2025':[42,58],'2026':[46,54]},
+        '端午':{'2024':[34,66],'2025':[41,59],'2026':null},
+        '暑假':{'2024':[33,67],'2025':[43,57],'2026':null},
+        '七夕':{'2024':[32,68],'2025':[46,54],'2026':null},
+        '中秋':{'2024':[39,61],'2025':[35,65],'2026':null},
+        '国庆':{'2024':[30,70],'2025':[37,63],'2026':null}
+      }
+    },
+    distance: {
+      title: '长短途年度对比 (%)',
+      colors: ["#E06848","#F0985C","#FF8C94","#4DAF7C"],
+      cats: ["短途","中途","长途","超远途"],
+      data: {
+        '元旦':{'2024':[49,18,16,17],'2025':[61,13,12,14],'2026':[59,15,11,15]},
+        '寒假':{'2024':[41,17,21,21],'2025':[43,17,20,20],'2026':[46,17,21,16]},
+        '春节':{'2024':[33,20,23,24],'2025':[36,21,23,20],'2026':[37,22,24,17]},
+        '情人节':{'2024':[30,21,23,26],'2025':[45,16,19,20],'2026':[47,16,21,16]},
+        '清明':{'2024':[42,20,17,21],'2025':[45,19,14,22],'2026':[50,20,15,15]},
+        '劳动':{'2024':[37,21,18,24],'2025':[42,22,16,20],'2026':[43,23,17,17]},
+        '520':{'2024':[43,16,19,22],'2025':[46,15,17,22],'2026':[51,14,17,18]},
+        '端午':{'2024':[44,19,16,21],'2025':[50,17,14,19],'2026':null},
+        '暑假':{'2024':[42,18,20,20],'2025':[48,16,17,19],'2026':null},
+        '七夕':{'2024':[40,19,20,21],'2025':[51,15,16,18],'2026':null},
+        '中秋':{'2024':[49,17,16,18],'2025':[42,20,18,20],'2026':null},
+        '国庆':{'2024':[40,22,18,20],'2025':[44,20,16,20],'2026':null}
+      }
+    },
+    advance: {
+      title: '提前订天数年度对比 (%)',
+      colors: ["#E06848","#F0985C","#FF8C94","#4DAF7C","#5890C8"],
+      cats: ["当天","1-3天","4-7天","8-14天","15天+"],
+      data: {
+        '元旦':{'2024':[69,15,6,6,4],'2025':[67,16,7,6,4],'2026':[65,14,6,8,7]},
+        '寒假':{'2024':[85,10,2,2,1],'2025':[85,10,2,2,1],'2026':[80,12,3,3,2]},
+        '春节':{'2024':[79,13,3,3,2],'2025':[80,12,3,3,2],'2026':[73,15,4,4,4]},
+        '情人节':{'2024':[76,14,3,4,3],'2025':[88,9,2,1,0],'2026':[81,11,3,3,2]},
+        '清明':{'2024':[73,14,5,6,2],'2025':[73,15,5,5,2],'2026':[68,16,6,6,4]},
+        '劳动':{'2024':[70,13,5,7,5],'2025':[70,14,5,7,4],'2026':[65,16,6,7,6]},
+        '520':{'2024':[86,10,2,1,1],'2025':[88,9,2,1,0],'2026':[88,9,2,1,0]},
+        '端午':{'2024':[69,14,7,6,4],'2025':[74,13,5,5,3],'2026':null},
+        '暑假':{'2024':[83,11,3,2,1],'2025':[82,12,3,2,1],'2026':null},
+        '七夕':{'2024':[81,13,3,2,1],'2025':[82,12,3,2,1],'2026':null},
+        '中秋':{'2024':[77,13,6,3,1],'2025':[73,14,4,5,4],'2026':null},
+        '国庆':{'2024':[74,14,5,5,2],'2025':[71,14,5,6,4],'2026':null}
+      }
+    }
+  };
+
+  var consistChart=null;
+
+  function renderConsistTable(dim){
+    var d = consist_stacked[dim];
+    var html = '<thead><tr><th>节假日</th>';
+    years.forEach(function(y){ html += '<th colspan="'+d.cats.length+'" style="background:#f5f5f7;">'+y+'年</th>'; });
+    html += '</tr><tr><th></th>';
+    years.forEach(function(y){ d.cats.forEach(function(c){ html += '<th style="font-size:9px;">'+c+'</th>'; }); });
+    html += '</tr></thead><tbody>';
+    holidays.forEach(function(h){
+      var yd = d.data[h];
+      html += '<tr><td class="label">'+h+'</td>';
+      years.forEach(function(y){
+        var vals = yd[y];
+        if (!vals) { d.cats.forEach(function(){ html += '<td>-</td>'; }); }
+        else { vals.forEach(function(v){ html += '<td>'+v+'%</td>'; }); }
+      });
+      html += '</tr>';
+    });
+    html += '</tbody>';
+    document.getElementById('consistTable').innerHTML = html;
+  }
+
+  function renderConsistChart(dim){
+    var d = consist_stacked[dim];
+    // Grouped stacked bars: 3 stack groups (2024/2025/2026) per holiday
+    var datasets = [];
+    years.forEach(function(y, yi){
+      d.cats.forEach(function(cat, ci){
+        datasets.push({
+          label: yi===0 ? cat : '',
+          stack: y,
+          data: holidays.map(function(h){
+            var vals = d.data[h][y];
+            return vals ? vals[ci] : null;
+          }),
+          backgroundColor: d.colors[ci],
+          borderWidth: 0,
+          borderRadius: 0
+        });
+      });
+    });
+    if(consistChart) consistChart.destroy();
+    consistChart = new Chart(document.getElementById('consistChart'), {
+      type: 'bar',
+      data: { labels: holidays, datasets: datasets },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: {
+              font: { size: 10 }, boxWidth: 12, padding: 8,
+              filter: function(item) { return item.text !== ''; }
+            }
+          },
+          title: { display: true, text: d.title + ' — 每个节假日三根堆积柱(2024/2025/2026)', font: { size: 13 } }
+        },
+        scales: {
+          x: { stacked: true, ticks: { font: { size: 9 } } },
+          y: { stacked: true, beginAtZero: true, max: 100, title: { display: true, text: '占比 %' },
+            ticks: { callback: function(v){ return v+'%'; } } }
+        }
+      }
+    });
+  }
+
+  function selectC(dim){
+    document.querySelectorAll('#consistButtons .dim-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.cdim===dim); });
+    renderConsistChart(dim);
+    renderConsistTable(dim);
+  }
+
+  document.querySelectorAll('#consistButtons .dim-btn').forEach(function(b){ b.addEventListener('click', function(){ selectC(b.dataset.cdim); }); });
+  selectC('star');
+
+  // ==================== Part 3.2: Consistency Overall Chart ====================
+  // Score: volatility (max-min across years) → ≤2pp=1(高), 2-5pp=2(中高), 5-10pp=3(中), >10pp=4(低)
+  // Computed from consist_stacked data (verified against Excel 2026-06-20)
+  var consistOverall = {
+    '春节':   {star:3, city:1, remote:2, distance:3, advance:3},
+    '劳动节': {star:4, city:1, remote:2, distance:3, advance:2},
+    '国庆节': {star:2, city:1, remote:3, distance:2, advance:2},
+    '寒假':   {star:3, city:1, remote:2, distance:2, advance:2},
+    '暑假':   {star:2, city:2, remote:3, distance:3, advance:1},
+    '元旦':   {star:3, city:1, remote:4, distance:4, advance:2},
+    '清明节': {star:4, city:1, remote:3, distance:3, advance:2},
+    '520':   {star:4, city:1, remote:3, distance:3, advance:1},
+    '端午节': {star:3, city:1, remote:3, distance:3, advance:2},
+    '中秋节': {star:2, city:1, remote:2, distance:3, advance:2},
+    '情人节': {star:4, remote:4, distance:4, advance:4}
+  };
+  // Raw volatility (pp) for each holiday × dimension — shown in tooltip
+  var consistRawPp = {
+    '春节':   {star:7, city:1, remote:3, distance:7, advance:7},
+    '劳动节': {star:11, city:1, remote:4, distance:7, advance:5},
+    '国庆节': {star:4, city:1, remote:7, distance:4, advance:3},
+    '寒假':   {star:8, city:1, remote:5, distance:5, advance:5},
+    '暑假':   {star:5, city:3, remote:10, distance:6, advance:1},
+    '元旦':   {star:6, city:1, remote:12, distance:12, advance:4},
+    '清明节': {star:11, city:1, remote:6, distance:8, advance:5},
+    '520':   {star:12, city:2, remote:9, distance:8, advance:2},
+    '端午节': {star:8, city:2, remote:7, distance:6, advance:5},
+    '中秋节': {star:5, city:2, remote:4, distance:7, advance:4},
+    '情人节': {star:11, remote:18, distance:17, advance:12}
+  };
+  var overallHolidays = Object.keys(consistOverall);
+  var overallDims = ['星级','城市线级','本异地','长短途','提前订'];
+  var overallScoreMap = {1:'高', 2:'中高', 3:'中', 4:'低'};
+  // Calculate consistency scores: avg of all dims, lower=better
+  var overallScores = overallHolidays.map(function(h){
+    var d = consistOverall[h];
+    var vals = [d.star, d.city, d.remote, d.distance, d.advance];
+    return (vals.reduce(function(a,b){return a+b;},0) / vals.length).toFixed(1);
+  });
+
+  new Chart(document.getElementById('consistOverallChart'), {
+    type: 'bar',
+    data: {
+      labels: overallHolidays,
+      datasets: overallDims.map(function(dim, i){
+        var key = dim==='星级'?'star':dim==='城市线级'?'city':dim==='本异地'?'remote':dim==='长短途'?'distance':'advance';
+        var colors = {1:'#4DAF7C',2:'#5890C8',3:'#F0985C',4:'#E06848'};
+        return {
+          label: dim,
+          data: overallHolidays.map(function(h){ return consistOverall[h][key]; }),
+          backgroundColor: overallHolidays.map(function(h){ return colors[consistOverall[h][key]]; }),
+          borderRadius: 0,
+          borderWidth: 0
+        };
+      })
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { size: 11 }, boxWidth: 14, padding: 16 } },
+        title: { display: true, text: '各节假日行为一致性总评（堆积柱状图 — 每段=一个维度评分，绿1/黄2/橙3/红4）', font: { size: 13 } },
+        tooltip: { callbacks: {
+          label: function(ctx){
+            var h = overallHolidays[ctx.dataIndex];
+            var key = ctx.dataset.label==='星级'?'star':ctx.dataset.label==='城市线级'?'city':ctx.dataset.label==='本异地'?'remote':ctx.dataset.label==='长短途'?'distance':'advance';
+            var pp = consistRawPp[h][key];
+            if (pp === undefined) return ctx.dataset.label + ': 无数据';
+            return ctx.dataset.label + ': ' + overallScoreMap[ctx.raw] + ' (波动 ' + pp + 'pp)';
+          },
+          footer: function(items){
+            var h = overallHolidays[items[0].dataIndex];
+            var d = consistOverall[h];
+            var dims = [d.star, d.city, d.remote, d.distance, d.advance].filter(function(v){return v!==undefined;});
+            var avg = (dims.reduce(function(a,b){return a+b;},0) / dims.length).toFixed(1);
+            var label = avg <= 1.5 ? '高' : avg <= 2.5 ? '中高' : avg <= 3.5 ? '中' : '低';
+            return '综合均分(' + dims.length + '维): ' + avg + ' → ' + label;
+          }
+        } }
+      },
+      scales: {
+        x: { stacked: true, ticks: { font: { size: 10 } } },
+        y: { stacked: true, beginAtZero: true, max: 20, title: { display: true, text: '一致性评分（越低越一致）' },
+          ticks: { callback: function(v){ return {1:'',4:'高',8:'',12:'',16:'',20:'低'}[v]||''; } } }
+      }
+    }
+  });
+})();
+</script>
+
+<script>
+// ==================== Part 4: Browsing Behavior ====================
+(function(){
+  var holidays = ['大盘','元旦','寒假','春节','清明','劳动','520','端午','暑假','七夕','中秋','国庆'];
+  var browse_data = {
+    create: {
+      title: '最早浏览距订单创建天数分布（%）',
+      cats: ['创建当天(0)','创建前1-3天','创建前4-7天','创建前8+天'],
+      colors: ['#E06848','#F0985C','#FF8C94','#4DAF7C'],
+      rows: [
+        [26,15,12,46],[30,16,11,43],[27,15,12,46],[29,17,11,43],[28,15,11,46],
+        [27,17,11,45],[22,12,11,54],[27,14,10,49],[24,15,12,48],[24,15,12,49],
+        [27,15,12,46],[28,18,13,42]
+      ]
+    },
+    checkin: {
+      title: '最早浏览距入住天数分布（%）',
+      cats: ['入住当天(0)','入住前1-3天','入住前4-7天','入住前8+天'],
+      colors: ['#E06848','#F0985C','#FF8C94','#4DAF7C'],
+      rows: [
+        [21,16,13,50],[21,15,12,52],[23,16,12,49],[23,17,12,48],[20,15,12,53],
+        [20,16,11,53],[20,13,12,55],[18,13,11,58],[21,16,13,51],[21,15,13,51],
+        [21,15,14,50],[21,17,13,49]
+      ]
+    },
+    days: {
+      title: '14天内浏览天数分布（%）',
+      cats: ['浏览1-3天','浏览4-7天','浏览8+天'],
+      colors: ['#E06848','#F0985C','#FF8C94'],
+      rows: [
+        [57,23,20],[63,21,15],[58,22,20],[61,21,18],[59,21,21],[58,21,21],[50,23,27],
+        [56,20,24],[55,24,21],[55,24,21],[58,22,20],[60,23,17]
+      ]
+    },
+    pages: {
+      title: '14天内各页面触达率（%）',
+      cats: ['首页','列表页','详情页','填写页','完成页','主流程'],
+      colors: ['#E06848','#F0985C','#FF8C94','#4DAF7C','#5890C8','#8870C0'],
+      rows: [
+        [94,84,88,66,75,94],[93,83,88,66,74,94],[94,85,89,60,77,94],[94,87,89,61,76,95],
+        [94,86,90,57,78,95],[94,87,89,64,77,94],[95,85,90,65,79,95],[95,87,91,63,80,95],
+        [94,83,88,72,74,94],[94,84,88,73,75,94],[94,85,89,75,77,94],[94,84,87,70,72,93]
+      ]
+    }
+  };
+
+  var browseChart=null;
+
+  function renderBrowseTable(dim){
+    var d = browse_data[dim];
+    var baseline = d.rows[0];
+    var html = '<thead><tr><th>节假日</th>';
+    d.cats.forEach(function(c){ html += '<th>'+c+'</th>'; });
+    html += '</tr></thead><tbody>';
+    holidays.forEach(function(h,i){
+      var row = d.rows[i];
+      html += '<tr><td class="label">'+h+'</td>';
+      row.forEach(function(v,j){
+        var diff = i===0?null:(v-baseline[j]);
+        var diffStr = diff===null?'':' <span class="'+(diff>0?'diff-pos':'diff-neg')+'">'+(diff>0?'+':'')+diff+'%</span>';
+        html += '<td>'+v+'%'+diffStr+'</td>';
+      });
+      html += '</tr>';
+    });
+    html += '</tbody>';
+    document.getElementById('browseTable').innerHTML = html;
+  }
+
+  function renderBrowseChart(dim){
+    var d = browse_data[dim];
+    // For create/checkin/days: use stacked bar; for pages: use grouped bar
+    if (dim === 'pages') {
+      var datasets = d.cats.map(function(c,j){
+        return { label:c, data:d.rows.map(function(r){return r[j];}), backgroundColor:d.colors[j], borderRadius:3, borderWidth:0 };
+      });
+      if(browseChart) browseChart.destroy();
+      browseChart = new Chart(document.getElementById('browseDimChart'), {
+        type:'bar',
+        data:{ labels:holidays, datasets:datasets },
+        options:{ responsive:true, maintainAspectRatio:false,
+          plugins:{ legend:{position:'bottom',labels:{font:{size:10},boxWidth:12,padding:12}}, title:{display:true,text:d.title,font:{size:13}} },
+          scales:{ y:{beginAtZero:true,max:100,title:{display:true,text:'%'},ticks:{callback:function(v){return v+'%';}}}, x:{ticks:{font:{size:9}}} }
+        }
+      });
+    } else {
+      var datasets = d.cats.map(function(c,j){
+        return { label:c, data:d.rows.map(function(r){return r[j];}), backgroundColor:d.colors[j], borderRadius:0, borderWidth:0 };
+      });
+      if(browseChart) browseChart.destroy();
+      browseChart = new Chart(document.getElementById('browseDimChart'), {
+        type:'bar',
+        data:{ labels:holidays, datasets:datasets },
+        options:{ responsive:true, maintainAspectRatio:false,
+          plugins:{ legend:{position:'bottom',labels:{font:{size:10},boxWidth:12,padding:12}}, title:{display:true,text:d.title,font:{size:13}} },
+          scales:{ x:{stacked:true,ticks:{font:{size:9}}}, y:{stacked:true,beginAtZero:true,max:100,title:{display:true,text:'占比 %'},ticks:{callback:function(v){return v+'%';}}} }
+        }
+      });
+    }
+  }
+
+  var browseConclusions = {
+    create: '<b>距创建天数 · 分析：</b>整体浏览启动早（距创建 8+ 天占 42%-54%）。520 用户决策周期最长（当天仅 22% vs 大盘 26%，8+ 天占 54%）。春节/清明/劳动节与大盘接近。寒假/暑假当天创建占比最高（29-30%），长期浏览占比略低。',
+    checkin: '<b>距入住天数 · 分析：</b>端午用户最早开始浏览（入住当天仅 18% vs 大盘 21%，8+ 天占 58%），决策周期最长。520/七夕用户也偏向提前浏览（当天占比低）。暑假/春节当天占比较高（23%），与假期时间固定、出行确定性高有关。',
+    days: '<b>浏览天数 · 分析：</b>520 用户浏览天数最分散（8+ 天占 27% vs 大盘 20%），浏览深度最深。端午/七夕浏览 8+ 天占比 21-24%，也高于大盘。寒假/暑假用户浏览 1-3 天占比最高（63%/58%），决策效率高。',
+    pages: '<b>页面触达 · 分析：</b>首页和详情页触达率整体稳定（88%-95%），各节假日差异小。填写页和完成页触达率差异最大（57%-80%），520 填写页触达 65%、完成页 79% 均偏低，与当天临时决策、跳转流失多有关。暑假填写页触达 72%、完成页 74%，可能是多酒店比价导致流程中断率高。'
+  };
+
+  function selectB(dim){
+    document.querySelectorAll('#browseButtons .dim-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.bdim===dim); });
+    renderBrowseChart(dim);
+    renderBrowseTable(dim);
+    document.getElementById('browseDimConclusion').innerHTML = browseConclusions[dim] || '';
+  }
+
+  document.querySelectorAll('#browseButtons .dim-btn').forEach(function(b){ b.addEventListener('click', function(){ selectB(b.dataset.bdim); }); });
+  selectB('create');
+})();
+</script>
+
+</body>
+</html>
